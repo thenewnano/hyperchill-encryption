@@ -45,7 +45,7 @@ These are the limits the [security page](https://hyperchill.day/security/#cannot
 - That encryption protects against us. The server holds your key while you use the app, and it serves the app's code. Encryption protects your texts against a leak of the database and against stolen backups, not against us or against someone who takes over our server while it holds your key.
 - That the structure of your data is hidden. Times, lengths, kinds, dates and that an account exists stay readable.
 - That a device that has unlocked is safe from whoever controls it.
-- That the 10-character pairing code is strong on its own. It is protected by being single-use, by lasting 5 minutes, by being destroyed after 5 wrong tries and by being kept only in server memory.
+- That the 10-character pairing code is strong on its own. It is protected by being single-use, by lasting 5 minutes, by being destroyed after 5 wrong tries and by the server keeping only a check of the code and the key locked with it, in memory.
 - That a lost key comes back. If you lose your passphrase, every unlocked device and every passkey that unlocks your texts, they cannot be read again. Nobody can reset it for you, us included.
 
 ## Which app version a tag matches
