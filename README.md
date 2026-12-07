@@ -39,17 +39,20 @@ Anyone can read the encryption and test it, and check that it does what the secu
 
 ## What publishing this does not show
 
-This is the same "What we cannot promise" as on the [security page](https://hyperchill.day/security/#cannot).
+These are the limits the [security page](https://hyperchill.day/security/#cannot) lists, in fewer words, plus the one that is only about the code being published here: a repository of files says nothing about the machines running them.
 
 - That the server we run is running exactly this code, or that the app's code reaches your browser unchanged. Nobody outside can see that.
 - That encryption protects against us. The server holds your key while you use the app, and it serves the app's code. Encryption protects your texts against a leak of the database and against stolen backups, not against us or against someone who takes over our server while it holds your key.
 - That the structure of your data is hidden. Times, lengths, kinds, dates and that an account exists stay readable.
 - That a device that has unlocked is safe from whoever controls it.
 - That the 10-character pairing code is strong on its own. It is protected by being single-use, by lasting 5 minutes, by being destroyed after 5 wrong tries and by being kept only in server memory.
+- That a lost key comes back. If you lose your passphrase, every unlocked device and every passkey that unlocks your texts, they cannot be read again. Nobody can reset it for you, us included.
 
 ## Which app version a tag matches
 
 The tag `app-vX.Y.Z` marks the commit with the files exactly as they are in HyperChill X.Y.Z. A release of the app that changes none of these files gets no tag here: its files are those of the newest tag before it. The tags are made when the app is released, from the app's own repository, by a script that refuses a file without its license header or with an import from outside this list.
+
+The list of published files lives in the app's repository, and the copy it runs decides what this repository holds: a file under `server/` or `web/` that is not on that list is removed the next time it runs. So a change to one of these files, code or test, goes through the app repository and arrives here with the next release; a change committed only here does not last.
 
 ## License
 
