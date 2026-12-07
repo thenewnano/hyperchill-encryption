@@ -29,6 +29,15 @@ type Entry = { verifier: Buffer; blob: Buffer; expiresAt: number; wrongTries: nu
 const entryOf = (store: PairingStore, userId: string): Entry | undefined =>
   (store as unknown as { byUser: Map<string, Entry> }).byUser.get(userId);
 
+const isZero = (b: Buffer) => b.every((x) => x === 0);
+
+/** The entry is out of the map and both of its buffers are written over: asked of every way a pairing leaves the store. */
+const goneAndZeroed = (store: PairingStore, userId: string, e: Entry) => {
+  expect(entryOf(store, userId)).toBeUndefined();
+  expect(isZero(e.verifier)).toBe(true);
+  expect(isZero(e.blob)).toBe(true);
+};
+
 describe("PairingStore", () => {
   it("hands the blob out once, to the right verifier only", () => {
     const store = new PairingStore();
@@ -128,6 +137,69 @@ describe("PairingStore", () => {
     expect(store.redeem("u1", p.verifier, T0)).toEqual({ ok: false, triesLeft: null });
     store.forget("u1"); // forgetting twice, or a person who never paired, is not an error
     store.forget("nobody");
+  });
+
+  it("a successful redeem writes over the pairing it hands out", () => {
+    const store = new PairingStore();
+    const p = posted(CODE, "u1");
+    store.create("u1", p.verifier, p.blob, T0);
+    const e = entryOf(store, "u1")!;
+    const r = store.redeem("u1", p.verifier, T0);
+    expect(r.ok).toBe(true);
+    // the caller gets the blob as its own copy, so writing over the store's copy cannot empty the answer
+    expect(r.ok === true && r.blob.equals(p.blob)).toBe(true);
+    expect(r.ok === true && r.blob === e.blob).toBe(false);
+    goneAndZeroed(store, "u1", e);
+  });
+
+  it("the last wrong verifier writes over the pairing it destroys", () => {
+    const store = new PairingStore();
+    const p = posted(CODE, "u1");
+    store.create("u1", p.verifier, p.blob, T0);
+    const e = entryOf(store, "u1")!;
+    const wrong = posted("zzzzz-yyyyy", "u1");
+    for (let try_ = 1; try_ <= PAIRING_MAX_WRONG; try_++) expect(store.redeem("u1", wrong.verifier, at(try_)).ok).toBe(false);
+    goneAndZeroed(store, "u1", e);
+  });
+
+  it("a pairing that has run out is written over when a redeem meets it", () => {
+    const store = new PairingStore();
+    const p = posted(CODE, "u1");
+    store.create("u1", p.verifier, p.blob, T0);
+    const e = entryOf(store, "u1")!;
+    expect(store.redeem("u1", p.verifier, at(PAIRING_TTL_MS))).toEqual({ ok: false, triesLeft: null });
+    goneAndZeroed(store, "u1", e);
+  });
+
+  it("sweep writes over what it drops and leaves a live pairing alone", () => {
+    const store = new PairingStore();
+    const p = posted(CODE, "u1");
+    store.create("u1", p.verifier, p.blob, T0);
+    const expired = entryOf(store, "u1")!;
+    const fresh = posted("eeeee-fffff", "u2");
+    store.create("u2", fresh.verifier, fresh.blob, at(1));
+    const live = entryOf(store, "u2")!;
+    expect(store.sweep(at(PAIRING_TTL_MS))).toEqual(["u1"]);
+    goneAndZeroed(store, "u1", expired);
+    expect(isZero(live.verifier)).toBe(false);
+    expect(isZero(live.blob)).toBe(false);
+  });
+
+  it("a new pairing writes over the one it replaces", () => {
+    const store = new PairingStore();
+    const first = posted("aaaaa-bbbbb", "u1");
+    store.create("u1", first.verifier, first.blob, T0);
+    const old = entryOf(store, "u1")!;
+    const second = posted(CODE, "u1");
+    store.create("u1", second.verifier, second.blob, at(1));
+    // the replaced entry's buffers are written over; the new pairing is whole and answers its own verifier
+    expect(isZero(old.verifier)).toBe(true);
+    expect(isZero(old.blob)).toBe(true);
+    const e = entryOf(store, "u1")!;
+    expect(e).not.toBe(old);
+    expect(e.verifier.equals(second.verifier)).toBe(true);
+    expect(e.blob.equals(second.blob)).toBe(true);
+    expect(store.redeem("u1", second.verifier, at(2)).ok).toBe(true);
   });
 
   it("keeps its own copies, so the page can wipe what it handed over", () => {
