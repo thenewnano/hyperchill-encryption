@@ -1,12 +1,12 @@
 # hyperchill-encryption
 
-The encryption code of [HyperChill](https://hyperchill.day), published so anyone can check how your texts are protected. It is the same files the app runs, copied unchanged, with their tests. The rest of the app is not published.
+The encryption code of [Hyperlull](https://hyperlull.ing), formerly HyperChill, published so anyone can check how your texts are protected. It is the same files the app runs, copied unchanged, with their tests. The rest of the app is not published. This repository and some names inside the code keep the old name.
 
-Plain words about what the encryption protects and what it does not are on the security page: <https://hyperchill.day/security/>. This README is for people who want to read the code.
+Plain words about what the encryption protects and what it does not are on the security page: <https://hyperlull.ing/security/>. This README is for people who want to read the code.
 
 ## What the code does
 
-HyperChill can encrypt the texts a person writes (titles, notes, steps and so on) with a key made on their own device.
+Hyperlull can encrypt the texts a person writes (titles, notes, steps and so on) with a key made on their own device.
 
 | Where | File | What it does |
 |---|---|---|
@@ -39,7 +39,7 @@ Anyone can read the encryption and test it, and check that it does what the secu
 
 ## What publishing this does not show
 
-These are the limits the [security page](https://hyperchill.day/security/#cannot) lists, in fewer words, plus the one that is only about the code being published here: a repository of files says nothing about the machines running them.
+These are the limits the [security page](https://hyperlull.ing/security/#cannot) lists, in fewer words, plus the one that is only about the code being published here: a repository of files says nothing about the machines running them.
 
 - That the server we run is running exactly this code, or that the app's code reaches your browser unchanged. Nobody outside can see that.
 - That encryption protects against us. The server holds your key while you use the app, and it serves the app's code. Encryption protects your texts against a leak of the database and against stolen backups, not against us or against someone who takes over our server while it holds your key.
@@ -50,10 +50,10 @@ These are the limits the [security page](https://hyperchill.day/security/#cannot
 
 ## Which app version a tag matches
 
-The tag `app-vX.Y.Z` marks the commit with the files exactly as they are in HyperChill X.Y.Z. A release of the app that changes none of these files gets no tag here: its files are those of the newest tag before it. The tags are made when the app is released, from the app's own repository, by a script that refuses a file without its license header or with an import from outside this list.
+The tag `app-vX.Y.Z` marks the commit with the files exactly as they are in Hyperlull X.Y.Z (HyperChill before 1.12.0). A release of the app that changes none of these files gets no tag here: its files are those of the newest tag before it. The tags are made when the app is released, from the app's own repository, by a script that refuses a file without its license header or with an import from outside this list.
 
 The list of published files lives in the app's repository, and the copy it runs decides what this repository holds: a file under `server/` or `web/` that is not on that list is removed the next time it runs. So a change to one of these files, code or test, goes through the app repository and arrives here with the next release; a change committed only here does not last.
 
 ## License
 
-Apache-2.0, see `LICENSE` and `NOTICE`. The license gives no right to use the name HyperChill. Report a problem as described in `SECURITY.md`.
+Apache-2.0, see `LICENSE` and `NOTICE`. The license gives no right to use the name Hyperlull. Report a problem as described in `SECURITY.md`.
