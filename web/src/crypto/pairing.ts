@@ -25,6 +25,7 @@ const BLOB_BYTES = IV_BYTES + KEY_BYTES + 16;
 const CODE_LENGTH = 10;
 const GROUP = 5;
 const ITERATIONS = 100_000;
+// "hc" is the product's old name, kept on purpose: it is part of the format both devices must agree on.
 const ADDITIONAL_DATA = new TextEncoder().encode("hc-pair-1");
 
 /** A new code: 10 random characters (lower case letters and digits without l, o, 0 and 1), without the dash. */

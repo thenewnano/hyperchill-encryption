@@ -31,6 +31,7 @@ const ITERATIONS = 600_000;
 /** A wrap asking for fewer or more rounds than this is refused when opened (too weak, or a way to stall the page). */
 const MIN_ITERATIONS = 600_000;
 const MAX_ITERATIONS = 10_000_000;
+// "hc" is the product's old name, kept on purpose: changing the label would break every stored wrap.
 const ADDITIONAL_DATA = new TextEncoder().encode("hc-wrap-1");
 
 /** A generated passphrase uses these 32 characters: lower case letters and digits without l, o, 0 and 1 (easy to misread). */

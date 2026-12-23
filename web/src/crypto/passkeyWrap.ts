@@ -30,6 +30,7 @@ const PRF_BYTES = 32;
 const SALT_BYTES = 16;
 const IV_BYTES = 12;
 const WRAPPED_BYTES = IV_BYTES + KEY_BYTES + 16;
+// The hc-* labels and "hyperchill-prf-1" keep the product's old name on purpose: changing one would break every stored wrap.
 const ADDITIONAL_DATA = new TextEncoder().encode("hc-wrap-1");
 const HKDF_INFO = new TextEncoder().encode("hc-passkey-wrap-1");
 const PARAMS = { kdf: "HKDF", hash: "SHA-256", prf: "hyperchill-prf-1" } as const;
