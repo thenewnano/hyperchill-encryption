@@ -36,6 +36,8 @@ export const SECRET_KEYS: ReadonlySet<string> = new Set([
   "whereStopped",
   "nextStep",
   "careMenu",
+  "assistantName",
+  "assistantUrl",
   "reason",
   "tags",
   "needs",
